@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Arwa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(to right, #ff9ec4, #ffd6e7);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.container {
+    margin-top: 100px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #d63384;
+}
+
+button {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background-color: #28a745;
+    color: white;
+}
+
+#no {
+    background-color: #dc3545;
+    color: white;
+    position: absolute;
+}
+
+/* 💖 Hearts animation */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Arwa Zougmi ❤️</h1>
+    <h2>Can I eat your lips? 😄</h2>
+
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+// Get the "No" button
+const noBtn = document.getElementById("no");
+
+// Make the button escape when hovered 😂
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth * 0.8;
+    const y = Math.random() * window.innerHeight * 0.8;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// When "Yes" is clicked 💖
+function yesClicked() {
+    alert("I love you so much Arwa ❤️😘");
+
+    // Heart explosion effect
+    for (let i = 0; i < 20; i++) {
+        createHeart();
+    }
+}
+
+// Create a heart element
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+// Generate floating hearts continuously
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
